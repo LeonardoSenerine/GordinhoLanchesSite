@@ -39,6 +39,17 @@ export const siteConfig = {
     state: "SP",
     zip: "13255-350",
     mapsQuery: "Gordinho Lanches, R. Luíz Scavone, 820 - Jardim de Lucca, Itatiba - SP",
+    // Perfil no Google Maps ("Gordinhos Lanches", /g/11cmc39246) — coordenadas e CID do próprio perfil
+    geo: { latitude: -23.0146579, longitude: -46.8431131 },
+    googleMapsCid: "13040471561622770315",
+  },
+
+  seo: {
+    // Faixa de preço por pessoa, como informado no perfil do Google ("R$ 40–60, informado por 30 pessoas")
+    priceRange: "R$ 40–60",
+    // Código de verificação do Google Search Console (meta tag). Defina a variável de ambiente
+    // NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION na Vercel quando o Search Console fornecer o código.
+    googleSiteVerification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ?? "",
   },
 
   /*
@@ -94,7 +105,7 @@ export const siteConfig = {
     companyName: "", // [PREENCHER] razão social
     cnpj: "", // [PREENCHER] ex.: "00.000.000/0001-00"
     email: "", // [PREENCHER] e-mail para pedidos de privacidade (LGPD); sem ele, usa o WhatsApp
-    lastUpdated: "2026-09-29",
+    lastUpdated: "2026-09-30",
   },
 
   // Âncoras com "/" para funcionarem também a partir das páginas internas (políticas, 404)
@@ -118,8 +129,9 @@ export function whatsappLink(message: string = siteConfig.contact.whatsappMessag
   return `https://wa.me/${siteConfig.contact.whatsapp}?text=${encodeURIComponent(message)}`;
 }
 
+/** Abre o perfil exato da lanchonete no Google Maps (com avaliações, fotos e rotas). */
 export function mapsLink() {
-  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(siteConfig.address.mapsQuery)}`;
+  return `https://www.google.com/maps?cid=${siteConfig.address.googleMapsCid}`;
 }
 
 export function mapsEmbedLink() {

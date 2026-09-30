@@ -4,15 +4,17 @@ import { useState } from "react";
 import { mapsEmbedLink } from "@/config/site";
 import { MapPinIcon } from "@/components/ui/icons";
 import { Button } from "@/components/ui/Button";
+import { useConsent } from "@/components/consent/useConsent";
 
 /**
- * Mapa do Google carregado só quando a pessoa pede — evita cookies de terceiros
- * e peso extra no carregamento inicial.
+ * Mapa do Google (conteúdo de terceiros com cookies). Carrega sozinho só se a pessoa
+ * aceitou os cookies no aviso; senão, só quando ela clicar em "Mostrar mapa".
  */
 export function MapEmbed() {
-  const [loaded, setLoaded] = useState(false);
+  const [clicked, setClicked] = useState(false);
+  const consent = useConsent();
 
-  if (loaded) {
+  if (clicked || consent === "accepted") {
     return (
       <iframe
         title="Mapa com a localização do Gordinho Lanches"
@@ -28,8 +30,10 @@ export function MapEmbed() {
   return (
     <div className="flex size-full min-h-80 flex-col items-center justify-center gap-4 bg-[radial-gradient(circle_at_center,var(--color-ink-2),var(--color-charcoal))] p-8 text-center">
       <MapPinIcon className="size-12 animate-float text-brand-red" />
-      <p className="max-w-xs text-cream/70">O mapa é carregado do Google Maps só quando você pedir.</p>
-      <Button variant="light" onClick={() => setLoaded(true)}>
+      <p className="max-w-xs text-cream/70">
+        O mapa vem do Google Maps, que usa cookies. Ele só carrega se você pedir.
+      </p>
+      <Button variant="light" onClick={() => setClicked(true)}>
         Mostrar mapa
       </Button>
     </div>

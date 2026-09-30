@@ -5,6 +5,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingActions } from "@/components/layout/FloatingActions";
 import { MotionEffects } from "@/components/motion/MotionEffects";
+import { CookieBanner } from "@/components/consent/CookieBanner";
 import "./globals.css";
 
 // Slab pesada, próxima da tipografia do logo
@@ -32,7 +33,7 @@ const shareDescription =
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} | ${siteConfig.category} em ${siteConfig.city}/${siteConfig.state}`,
+    default: `${siteConfig.name} | Hamburgueria e cachorro-quente em ${siteConfig.city}/${siteConfig.state}`,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
@@ -64,6 +65,10 @@ export const metadata: Metadata = {
     description: shareDescription,
   },
   alternates: { canonical: "/" },
+  // Código do Google Search Console (NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION)
+  ...(siteConfig.seo.googleSiteVerification && {
+    verification: { google: siteConfig.seo.googleSiteVerification },
+  }),
 };
 
 // Um único tema: o site é sempre escuro/marca, independente do modo claro/escuro do sistema.
@@ -89,6 +94,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main className="flex-1">{children}</main>
         <Footer />
         <FloatingActions />
+        <CookieBanner />
         <MotionEffects />
       </body>
     </html>

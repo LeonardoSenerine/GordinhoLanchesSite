@@ -66,10 +66,12 @@ Tudo respeita `prefers-reduced-motion` (fica estático) e funciona sem JS (conte
 
 ## Privacidade e cookies
 
-O site **não grava cookies próprios** e não usa analytics nem pixels; o mapa do Google só carrega
-após clique. Por isso não há banner de consentimento. Se algum dia entrar Google Analytics, Meta Pixel
-ou formulário, atualize `/privacidade` e `/cookies` e adicione um banner de consentimento.
-Razão social, CNPJ e e-mail de contato (LGPD) ficam em `siteConfig.legal`.
+O site **não grava cookies próprios** e não usa analytics nem pixels. O único conteúdo de terceiros
+com cookies é o mapa do Google (seção Visite). Um aviso (`components/consent/CookieBanner`) pergunta:
+"Aceitar" (mapa carrega sozinho) ou "Só o essencial" (mapa só com clique). A escolha fica no
+localStorage (`lib/consent.ts`) e pode ser mudada pelo link "Preferências de cookies" no rodapé.
+Se entrar Google Analytics, Meta Pixel ou formulário, inclua no consentimento e atualize
+`/privacidade` e `/cookies`. Razão social, CNPJ e e-mail (LGPD) ficam em `siteConfig.legal`.
 
 ## Capa de compartilhamento (Open Graph)
 
@@ -84,3 +86,13 @@ npm run og
 ```
 
 Em produção, defina `NEXT_PUBLIC_SITE_URL` com o domínio final — as prévias usam URLs absolutas.
+
+## Busca no Google (SEO)
+
+- **Dados estruturados** (`components/seo/StructuredData.tsx`): Restaurant (endereço, coordenadas,
+  horários, preço, logo, foto, pedido pelo WhatsApp) + WebSite + FAQPage (perguntas de `data/faq.ts`).
+  Teste em https://search.google.com/test/rich-results depois de publicar.
+- **Search Console**: coloque o código de verificação em `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` (Vercel)
+  e envie `/sitemap.xml`.
+- **Perfil da Empresa no Google** (business.google.com) é o que mais pesa na busca local: reivindicar,
+  colocar o link do site, horários completos, fotos e responder avaliações.

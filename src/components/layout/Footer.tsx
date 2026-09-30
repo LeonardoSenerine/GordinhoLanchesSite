@@ -3,6 +3,7 @@ import { siteConfig, whatsappLink } from "@/config/site";
 import { Container } from "@/components/ui/Container";
 import { InstagramIcon, WhatsAppIcon } from "@/components/ui/icons";
 import { Logo } from "@/components/brand/Logo";
+import { CookiePrefsButton } from "@/components/consent/CookiePrefsButton";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -83,6 +84,9 @@ export function Footer() {
                 </Link>
               </li>
             ))}
+            <li>
+              <CookiePrefsButton className="hover:text-cream hover:underline" />
+            </li>
           </ul>
         </Container>
       </div>

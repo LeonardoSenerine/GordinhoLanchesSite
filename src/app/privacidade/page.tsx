@@ -32,8 +32,8 @@ export default function PrivacyPage() {
         <li>Este site não tem cadastro, login nem formulários.</li>
         <li>Não usamos ferramentas de análise de audiência nem de publicidade.</li>
         <li>
-          Não gravamos cookies próprios no seu navegador — veja a{" "}
-          <Link href="/cookies">Política de Cookies</Link>.
+          Não gravamos cookies próprios — no seu navegador guardamos só a sua escolha no aviso de cookies.
+          Veja a <Link href="/cookies">Política de Cookies</Link>.
         </li>
         <li>
           Quando você escolhe falar com a gente pelo WhatsApp, abrir o mapa ou visitar nosso Instagram, os
@@ -75,8 +75,8 @@ export default function PrivacyPage() {
           <strong>WhatsApp (Meta)</strong> — ao clicar nos botões de contato.
         </li>
         <li>
-          <strong>Google Maps</strong> — o mapa na seção “Visite” só é carregado se você clicar em “Mostrar
-          mapa”, e os links “Como chegar” abrem o Google Maps.
+          <strong>Google Maps</strong> — o mapa na seção “Visite” só é carregado se você aceitar no aviso de
+          cookies ou clicar em “Mostrar mapa”, e os links “Como chegar” abrem o Google Maps.
         </li>
         <li>
           <strong>Instagram (Meta)</strong> — ao clicar nas fotos da galeria ou no link do nosso perfil.

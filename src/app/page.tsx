@@ -12,6 +12,7 @@ import { Gallery } from "@/components/sections/Gallery";
 import { FinalCta } from "@/components/sections/FinalCta";
 import { Hours } from "@/components/sections/Hours";
 import { Visit } from "@/components/sections/Visit";
+import { Faq } from "@/components/sections/Faq";
 import { Motto } from "@/components/sections/Motto";
 import { StructuredData } from "@/components/seo/StructuredData";
 
@@ -40,6 +41,7 @@ export default function Home() {
       <Hours />
       <FinalCta />
       <Visit />
+      <Faq />
       <Motto />
     </>
   );
